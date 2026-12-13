@@ -659,3 +659,6 @@
 
 #experience .timeline-toggle::after { content: "▾"; font-size: 0.9em; }
 #experience .timeline-toggle[aria-expanded="true"]::after { content: "▴"; }
+
+html[lang="es"] #portfolio .item .image::after { content: "Ver proyecto"; }
+html[lang="es"] #portfolio .is-soon .image.fit::after { content: "Próximamente"; }
