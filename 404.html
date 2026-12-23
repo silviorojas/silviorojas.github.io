@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>fsociety00.dat</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+    <style>
+        body {
+            background: #000;
+            color: #00ff41;
+            font-family: monospace;
+            padding: 30px;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            overflow-wrap: break-word;
+        }
+    </style>
+</head>
+
+<body>
+
+<pre id="terminal">Loading fsociety00.dat...</pre>
+
+<script>
+(async function () {
+
+    if (!window.location.pathname.endsWith("/fsociety00.dat")) {
+        document.getElementById("terminal").textContent =
+            "404 - Not Found";
+        return;
+    }
+
+    try {
+        const response = await fetch("/files/fsociety00.zip");
+
+        if (!response.ok) {
+            throw new Error("Unable to retrieve archive");
+        }
+
+        const zip = await JSZip.loadAsync(
+            await response.blob()
+        );
+
+        const file = zip.file("readme.txt");
+
+        if (!file) {
+            throw new Error("readme.txt not found");
+        }
+
+        const content = await file.async("text");
+
+        document.getElementById("terminal").textContent =
+            content;
+
+    } catch (error) {
+        document.getElementById("terminal").textContent =
+            "ERROR: " + error.message;
+    }
+
+})();
+</script>
+
+</body>
+</html>

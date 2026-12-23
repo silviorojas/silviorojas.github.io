@@ -37,68 +37,6 @@
 		<link rel="icon" type="image/x-icon" href="images/favicon.ico" />
 	</head>
 
-
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-
-	<script>
-	(async function () {
-
-		const path = window.location.pathname;
-
-		if (path.endsWith("/fsociety00.dat")) {
-
-			document.title = "fsociety00.dat";
-
-			document.body.innerHTML = `
-				<div style="
-					background: #000;
-					color: #00ff41;
-					min-height: 100vh;
-					padding: 30px;
-					font-family: monospace;
-					box-sizing: border-box;
-				">
-					<pre id="terminal">Loading fsociety00.dat...</pre>
-				</div>
-			`;
-
-			try {
-				const response = await fetch(
-					window.location.origin +
-					path.substring(0, path.lastIndexOf("/") + 1) +
-					"fsociety00.dat"
-				);
-
-				if (!response.ok) {
-					throw new Error("File not found");
-				}
-
-				const zip = await JSZip.loadAsync(
-					await response.blob()
-				);
-
-				const file = zip.file("readme.txt");
-
-				if (!file) {
-					throw new Error("readme.txt not found");
-				}
-
-				const content = await file.async("text");
-
-				document.getElementById("terminal").textContent =
-					content;
-
-			} catch (error) {
-				document.getElementById("terminal").textContent =
-					"ERROR: " + error.message;
-			}
-		}
-
-	})();
-	</script>
-
-
-
 	<body class="is-preload">
 
 		<!-- Cloudflare Web Analytics -->
