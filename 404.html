@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>404 - Not Found</title>
+    <style>
+        body {
+            background: #000;
+            color: #00ff41;
+            font-family: monospace;
+            padding: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<pre id="terminal">404 - Not Found</pre>
+
+<script>
+    if (window.location.pathname.endsWith("/fsociety00.dat")) {
+        document.title = "fsociety00.dat";
+        document.getElementById("terminal").textContent = `--------- readme.txt---------
+
+
+        LEAVE ME HERE
+
+
+-----------------------------`;
+    }
+</script>
+
+</body>
+</html>
